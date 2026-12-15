@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "22bfda9ed5a6a4437f6b19621a1d3ead6752e3d2b84eef422a05e6c7a7ad3683",
-      "source": {
-        "revision": "0bfac0e5bf1b519f607f54f1ec78a9ceaa48c0d4",
-        "path": "README.md",
-        "sha256": "48c73f508fd49e55f801e7d89653ed76210158fd72f47e2beaacff35938c6bce",
-        "authors": [
-          "Feng Qi",
-          "Bai-Ni Guo"
-        ],
-        "locator": "Section One, the third question. The answer is in Section Three, Theorem Three dot One and its proof.",
-        "prior_credit": "Feng Qi and Bai-Ni Guo posed the question and proved in the same journal article that convexity holds exactly for real exponents at least one."
-      },
       "reading": {
         "en": {
           "statement": "For a real exponent $\\alpha$, define\n\n$$\nH(s)=\\frac{s}{e^s-1}\\quad(s>0),\\qquad\nH_\\alpha(t)=t^\\alpha H(1/t)\\quad(t>0).\n$$\n\nDetermine all exponents for which $H_\\alpha$ is convex on $(0,\\infty)$. Prove that $H_\\alpha$ is convex on this interval if and only if $\\alpha\\ge 1$.",
@@ -36,7 +23,44 @@
           "title": "齐–郭伯努利核的精确凸性指数范围",
           "value": "形式化伯努利数生成核取倒数自变量后的精确凸性范围，包含临界指数以及对所有更小实指数的排除。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "t=0 是定义域的开端点。给定 t>0，1/t>0 且 exp(1/t)−1>0。凸性比较允许权重为零及两点重合。指数 1 在闭端点上满足凸性，指数 0 与所有负指数均落在排除范围内。",
+        "correspondence": {
+          "conclusion": "Hα 在整个正半轴上凸当且仅当 α≥1。指数 1 属于该集合，每个 α<1 均被排除。",
+          "correspondence": "Target 第 7 行全称量化实 α，第 8 行用 ConvexOn ℝ 和 Set.Ioi 0 表达正半轴上的普通凸性。第 3–4、9 行共同给出以 1/t 为自变量的核与实幂的乘积。第 9–10 行的双向蕴含和非严格下界给出源文的完整分类。",
+          "definitions": "H(s)=s/(e^s−1)，本问只在 s>0 处取值。对 t>0，Hα(t)=t^αH(1/t)=t^(α−1)/(e^(1/t)−1)，其中幂是正底实幂。凸性按实数上的弦不等式定义。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#fm0030 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#en0030",
+          "hypotheses": "任取实数指数 α。给定 α 后，在 (0,∞) 上对任意两点和任意一对非负且和为一的实权重检验凸性。每个参与运算的 t 及其倒数均严格为正。",
+          "reviewer": "site-review-y0SPCyZAqJmD-KB43PN37knZFLL5dC77aPwKLF_83jY",
+          "scope": "本题对应第 1 节第三问及其在定理 3.1 证明中的答案。同节另两问分别涉及一维及矩阵指数和式。定理 3.1 的其余各项涉及拐点与端点极限，定理 3.2 涉及对数凹性等性质。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0170 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0180 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#en0030 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#en0050",
+          "source_statement": "Feng Qi 与 Bai-Ni Guo 在期刊刊载版第 1 节第三问询问使 t^αH(1/t) 在 (0,∞) 上凸的最大指数范围。第 3 节定理 3.1 第 1 项给出 α≥1 的充分性，证明末段明示充要条件。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0190 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#en0030 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0390"
+        },
+        "dependencies": "Target 导入 Mathlib，使用实指数函数和实幂、实数除法与次序、开区间及 ConvexOn。书面核对使用正实轴上的微分、凸函数弦不等式及两个端点的极限。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#fm0210 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#fm0180",
+        "domains": "外层指数遍历 ℝ。凸性谓词中的点取遍严格正实数，系数为非负实数且和为一，函数值与不等式两侧均在 ℝ。",
+        "evidence": {
+          "audit_sha256": "556f6419b55f0e06cbe47a9b95490400a6e6b196bed875115297b2c44ab6238f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0ecc5f060c5c41a0eb7a4042a8c504ea2800f0db3e8d264cf9123541075007b"
+        },
+        "nonvacuity": "取 x=1、y=3，权重各为 1/2，得到须实际检验的内部点 2。临界指数 1 时 Hα(1)=1/(e−1)>0，正半轴上的二阶导数严格为正。每个 α<1 有正实点与权重使弦不等式失败。",
+        "preparer": "site-publication-0bfac0e5bf1b519f607f54f1ec78a9ceaa48c0d4",
+        "reviewer": "site-review-y0SPCyZAqJmD-KB43PN37knZFLL5dC77aPwKLF_83jY",
+        "source_sha256": "48c73f508fd49e55f801e7d89653ed76210158fd72f47e2beaacff35938c6bce",
+        "target_digest": "22bfda9ed5a6a4437f6b19621a1d3ead6752e3d2b84eef422a05e6c7a7ad3683"
+      },
+      "source": {
+        "authors": [
+          "Feng Qi",
+          "Bai-Ni Guo"
+        ],
+        "locator": "Section One, the third question. The answer is in Section Three, Theorem Three dot One and its proof.",
+        "path": "README.md",
+        "prior_credit": "Feng Qi and Bai-Ni Guo posed the question and proved in the same journal article that convexity holds exactly for real exponents at least one.",
+        "revision": "0bfac0e5bf1b519f607f54f1ec78a9ceaa48c0d4",
+        "sha256": "48c73f508fd49e55f801e7d89653ed76210158fd72f47e2beaacff35938c6bce"
+      },
+      "state": "ready",
+      "target_digest": "22bfda9ed5a6a4437f6b19621a1d3ead6752e3d2b84eef422a05e6c7a7ad3683"
     }
   }
 }
