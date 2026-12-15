@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-024432-2A3A-QiGuoBernoulliConvexityRange",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "22bfda9ed5a6a4437f6b19621a1d3ead6752e3d2b84eef422a05e6c7a7ad3683",
+      "source": {
+        "revision": "0bfac0e5bf1b519f607f54f1ec78a9ceaa48c0d4",
+        "path": "README.md",
+        "sha256": "48c73f508fd49e55f801e7d89653ed76210158fd72f47e2beaacff35938c6bce",
+        "authors": [
+          "Feng Qi",
+          "Bai-Ni Guo"
+        ],
+        "locator": "Section One, the third question. The answer is in Section Three, Theorem Three dot One and its proof.",
+        "prior_credit": "Feng Qi and Bai-Ni Guo posed the question and proved in the same journal article that convexity holds exactly for real exponents at least one."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a real exponent $\\alpha$, define\n\n$$\nH(s)=\\frac{s}{e^s-1}\\quad(s>0),\\qquad\nH_\\alpha(t)=t^\\alpha H(1/t)\\quad(t>0).\n$$\n\nDetermine all exponents for which $H_\\alpha$ is convex on $(0,\\infty)$. Prove that $H_\\alpha$ is convex on this interval if and only if $\\alpha\\ge 1$.",
+          "title": "Exact Convexity Range for the Qi–Guo Bernoulli Kernel",
+          "value": "Formalize the exact parameter range for convexity of the reciprocal transform of the Bernoulli generating kernel, including the boundary exponent and the exclusion of every smaller real exponent."
+        },
+        "zh": {
+          "statement": "对实指数 $\\alpha$，定义\n\n$$\nH(s)=\\frac{s}{e^s-1}\\quad(s>0),\\qquad\nH_\\alpha(t)=t^\\alpha H(1/t)\\quad(t>0).\n$$\n\n求使 $H_\\alpha$ 在 $(0,\\infty)$ 上为凸函数的所有指数，并证明该凸性成立当且仅当 $\\alpha\\ge 1$。",
+          "title": "齐–郭伯努利核的精确凸性指数范围",
+          "value": "形式化伯努利数生成核取倒数自变量后的精确凸性范围，包含临界指数以及对所有更小实指数的排除。"
+        }
+      }
+    }
+  }
 }
