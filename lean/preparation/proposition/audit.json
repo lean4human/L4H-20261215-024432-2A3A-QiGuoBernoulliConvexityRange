@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "α=1 参与全称量化，α=0、负实数与 0 到 1 之间的实数也都参与。",
+      "clause": "real-exponent",
+      "conclusion": "充分性覆盖全体 α≥1，必要性排除全体 α<1，因此得到最大集合 [1,∞)。",
+      "definitions": "ℝ 与定理 3.1 的实指数域相同。α 是函数族参数，t 是给定函数的自变量。",
+      "dependencies": "实数全称量词、实数次序及正底实幂。",
+      "hypotheses": "α 没有外加符号、整性或有理性限制。t 的严格正性保证每个实指数的幂均有通常的实数解释。",
+      "nonvacuity": "例如 α=1、α=1/2、α=−1 均可取 t=1，函数值都为 1/(e−1)，从而可在相同正定义域比较不同指数。",
+      "quantifiers": "任取 α∈ℝ，再对固定的 α 比较整个半轴上的凸性与 1≤α。全称量词覆盖双向蕴含的两侧。",
+      "scope_and_credit": "逐字位置为 README 第 20 行、Target 第 7 行。作者在第三问要求最大范围，并在定理 3.1 明写 α∈ℝ。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0190 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#en0030",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 s→0⁺ 时，(e^s−1)/s→1，所以 H(s)→1。s=0 无法由有限正实 t 的倒数取得。",
+      "clause": "bernoulli-kernel",
+      "conclusion": "在所有实际调用点，Lean 除法给出的核值就是正实商 s/(e^s−1)。",
+      "definitions": "核的形参在 Lean 中命名为 t，其函数体为该形参除以其指数函数减一。按 README 的记号把形参改写为 s 即得 H(s)。",
+      "dependencies": "Real.exp、实数除法、倒数正性和 exp 的严格单调性。",
+      "hypotheses": "对 s>0，由 exp 的严格递增性得 e^s>e^0=1，因而分母严格为正。",
+      "nonvacuity": "t=1 时 s=1，H(1)=1/(e−1)>0。",
+      "quantifiers": "对每个 t>0 应用核时，核自变量 s=1/t 遍历 (0,∞)。",
+      "scope_and_credit": "逐字位置为 README 第 8 行、Target 第 4 行。核定义来自 Qi 和 Guo 期刊第 1 节。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#fm0030",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α=1 时化为 1/(e^(1/t)−1)。α=0 时化为 H(1/t)。二者在每个 t>0 均有定义。",
+      "clause": "reciprocal-transform",
+      "conclusion": "由 exp 加法与 log 乘法规则，t^α(1/t)=t^(α−1)。因此 Lean 函数与定理 3.1 的写法 t^(α−1)/(e^(1/t)−1) 在整个正半轴逐点相等。",
+      "definitions": "正底实幂 Real.rpow t α 等于 exp(α log t)，核的输入为 1/t。代入核定义得 t^α(1/t)/(exp(1/t)−1)。",
+      "dependencies": "实数幂的指数法则、正数倒数及核的定义。",
+      "hypotheses": "t>0 同时保证 log t 对应正底实幂定义、1/t>0 和核分母非零。",
+      "nonvacuity": "取 t=2、α=2，Lean 表达式化为 2/(e^(1/2)−1)，同时检验幂因子和倒数的代入位置。",
+      "quantifiers": "每个 α 确定一个实值函数。ConvexOn 在正半轴考察其任意两个点及加权点处的值。",
+      "scope_and_credit": "逐字位置为 README 第 9 行、Target 第 9 行。倒数变换是作者第三问和定理 3.1 中的函数。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0190 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#en0030",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t=0 在区间外，任意小的正 t 都在区间内。权重为零时插值点是原来两点之一。",
+      "clause": "positive-half-line",
+      "conclusion": "正半轴是凸集，每个弦插值点仍在源文定义域内，凸性检验涉及从函数域取出的实数。",
+      "definitions": "Set.Ioi (0 : ℝ) 的成员条件恰为 0<t，故所表示的区间为 (0,∞)。",
+      "dependencies": "开射线的成员条件、实数次序以及非负线性组合保持严格正性的事实。",
+      "hypotheses": "若 x,y>0，u,v≥0 且 u+v=1，则至少一个权重严格为正，故 ux+vy>0。",
+      "nonvacuity": "x=1、y=3、u=v=1/2 时插值点为 2，三点都属于该区间。",
+      "quantifiers": "给定 α 后，ConvexOn 中两个可任意选取的点都由 Set.Ioi 0 限定。",
+      "scope_and_credit": "逐字位置为 README 第 20 行、Target 第 8 行。开正半轴见 Qi 和 Guo 的第三问及定理 3.1。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0190 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#en0030",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "弦不等式允许等号。x=y 或某个权重为零时为等式。",
+      "clause": "ordinary-convexity",
+      "conclusion": "Hα''≥0 在区间上推出 Hα' 非减，由中值定理得到凸弦不等式。反过来，凸性给出 Hα(x−h)+Hα(x+h)−2Hα(x)≥0，除以 h² 并令 h→0 得 Hα''(x)≥0。故一处负二阶导数足以排除凸性。",
+      "definitions": "ConvexOn ℝ 同时要求点域为凸集和上述弦不等式。实数上的标量作用是乘法。第一个要求对正半轴自动成立。",
+      "dependencies": "ConvexOn 的定义、实数标量运算、二阶导数的凸性判据。",
+      "hypotheses": "Hα 由正底实幂、指数与正分母的商组成，在正半轴上二次连续可微。",
+      "nonvacuity": "x=1、y=3、u=v=1/2 给出 Hα(2)≤(Hα(1)+Hα(3))/2 的实际比较。",
+      "quantifiers": "固定 α。对任意 x,y>0 以及任意 u,v≥0 且 u+v=1，要求 Hα(ux+vy)≤uHα(x)+vHα(y)。",
+      "scope_and_credit": "逐字位置为 README 第 12 行、Target 第 8 行。源文第三问使用普通凸性，定理 3.1 的证明从导数符号得出这个谓词。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0190 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0390",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α=1 时 p=0，充分性计算直接给出 g″(t)>0。必要性中的 δ 始终为正，t=0 仅用作取极限的端点。",
+      "clause": "exact-range",
+      "conclusion": "充分性。设 E(s)=(s−2)e^s+s+2，则 E(0)=E′(0)=0 且 E″(s)=se^s>0，故 E(s)>0。直接求导得 g″(t)=e^s E(s)/(t³(e^s−1)³)>0，且 tg′(t)/g(t)=s/(1−e^(−s))>1，由 e^(−s)>1−s 得最后的严格不等式。于是 Hα″(t)=t^p g″(t)+p t^(p−2)[2tg′(t)+(p−1)g(t)]。若 p≥0，方括号严格大于 (p+1)g(t)>0，第一项也严格为正，故 Hα″(t)>0，得所需凸性。\n\n必要性。每个实 α 都满足 Hα(t)→0（t→0⁺），因为 s^(1−α)/(e^s−1)→0。若 Hα 凸，对 0<δ<x<y 应用弦不等式于 δ、y 及其插值点 x。令 δ→0⁺ 得 Hα(x)≤(x/y)Hα(y)。故 Hα(x)/x≤Hα(y)/y。若 α<1，右端随 y→∞ 趋于零，因为 Hα(y)/y=y^(α−1)H(1/y)，且 H(1/y)→1。左侧任取 x>0 都严格为正，矛盾。两向合起来覆盖所有实 α。",
+      "definitions": "1 ≤ α 是源文 α≥1 的同一实数关系。集合 [1,∞) 的成员条件给出所求最大范围，↔ 将它与正半轴上的凸性等同。",
+      "dependencies": "指数函数和正底实幂的微分、实数凸函数弦不等式、指数支配幂的极限及 exp 在零点的导数。齐、郭的书面证明采用二阶导数符号及辅助根曲线的单调性。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#fm0180 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#fm0210 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0390",
+      "hypotheses": "设 s=1/t、g(t)=1/(e^s−1)、p=α−1。对 t>0，有 Hα(t)=t^p g(t)，且 g(t)>0。",
+      "nonvacuity": "每个 α<1 可固定 x=1，取 y>1 足够大使 Hα(y)/y<Hα(1)，再取足够小的 δ>0。由极限的严格差，在这三个正点上便有一条失败的弦不等式。",
+      "quantifiers": "对每个实 α，既要求 α≥1 时对全区间成立，也要求一旦全区间凸即有 α≥1。",
+      "scope_and_credit": "逐字位置为 README 第 12 行、Target 第 8–10 行。Feng Qi 与 Bai-Ni Guo 提出此问，并在同版论文定理 3.1 的证明中给出完整答案。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0190 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#en0030 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0390",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0ecc5f060c5c41a0eb7a4042a8c504ea2800f0db3e8d264cf9123541075007b",
+  "repository": "lean4human/L4H-20261215-024432-2A3A-QiGuoBernoulliConvexityRange",
+  "reviewer_operation": "site-review-y0SPCyZAqJmD-KB43PN37knZFLL5dC77aPwKLF_83jY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-024432-2A3A-QiGuoBernoulliConvexityRange 的登记与冻结审查修订均为 1，审查状态为 awaiting_review。review-envelope.json 的 HTTP 200 正文等于 review-context.json。登记仓库和出版链接与审查上下文的源提交 0bfac0e5bf1b519f607f54f1ec78a9ceaa48c0d4 一致。README 第 1、5–12、16、20 行的标题、题面、出处和假设与登记正文一致。冻结 Target.lean、实施件 Target.lean、实施出版请求和 HTTP 200 管理登记中解码的 leanStatement 逐字节相等，含末尾换行。Target SHA-256 重算为 22bfda9ed5a6a4437f6b19621a1d3ead6752e3d2b84eef422a05e6c7a7ad3683，与审查上下文一致。实施件 publication.json 的 SHA-256 重算为 696defb57703b09c63028eca46a335c031d0a3f82d16db8efb25ebc14e1e4f8c，与实施证据一致。https://github.com/lean4human/L4H-20261215-024432-2A3A-QiGuoBernoulliConvexityRange/blob/0bfac0e5bf1b519f607f54f1ec78a9ceaa48c0d4/README.md https://github.com/lean4human/L4H-20261215-024432-2A3A-QiGuoBernoulliConvexityRange/blob/0bfac0e5bf1b519f607f54f1ec78a9ceaa48c0d4/lean/targets/proposition/Target.lean\n\n固定的 PMC7416756 刊载 HTML 有 492607 字节，SHA-256 2bb21922ddbf8f616fcbf94696ca531296429e5b53b7901014bbdbb615bf70eb 与 identity.json 和实施证据一致。正文包含第 1–6 节、MathML 公式、定理证明及完整书目。书目为 Journal of Mathematical Analysis and Applications 493(1), 124478，DOI 10.1016/j.jmaa.2020.124478，2020 年 8 月 10 日在线，2021 年 1 月 1 日卷期。两位作者为 Feng Qi、Bai-Ni Guo。HTML 第 1499 行的第三问原文为 “Motivated by proofs of inequalities (1.3), (1.4), and (1.6) in the papers [22], [30], [32], we ask a question: what is the largest range of α such that the function t^α H(1/t) is convex on (0,∞)?”，数学标记按纯文本转写。第 1419 行定义伯努利核，第 1559 行的定理 3.1 明列实指数与严格正的自变量。定理第 1 项陈述 α≥1 时凸，第 1650 行的证明明确写出双向结论。定理第 2、3 项另述 α<1 的两种拐点情形。冻结题面把原问及其书面答案合成一个充要命题，与整段来源一致。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#fm0030 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0190 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#en0030 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0390\n\n在固定 HTML 的 fm0220 中，原二次式与两个首一因子的乘积之间少了正因子 (e^s−1)²，其中 s=1/t。按 α² 系数即可检测，直接展开也得到该因子。其严格正性保留二次式的符号和零点。用原文的辅助函数记号，严格为正的判别式给出两条有序的根曲线 (3−ℋ₁(s))/2 < (3−ℋ₂(s))/2，按论文的单调性及端点计算分别从 0、1 下降到 −∞。α≥1 时处在两根之上。若 0≤α<1，取足够小的 s>0 使 α 在两根之间。若 α<0，先取上根等于 α 的 s，然后略减 s，由严格有序和连续性仍有下根小于 α，同时上根大于 α。这两类参数都有 Hα''(1/s)<0 的点，因而排除普通凸性。下方 exact-range 条另给出不依赖该因式分解的双向论证。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#fm0210 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#fm0220 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0390\n\n问句引文的 origin 登记两位作者及卷期年 2021。定理与证明的引用登记为 written-proof，末段另有精确锚点。登记类型为 written-result，题面标签为 proved-in-source，priorCredit 归两位作者。第 1 节把 α=1 和 α=3 的特例追溯到所引工作，完整区间的归功依据本刊载版定理 3.1。第 6 节注明这是预印本的修订版，预印本的题号与首发优先性超出本件的期刊归功范围。固定矩阵档案的 Git blob 914a3d631da1e1b7097794e6e664fd15bd331688 与 identity.json 一致。该相邻题的 Target 即使把 x 取 1、把指数换成 α−1 后得到同一个核，也只陈述行列聚合不等式的参数范围。实施件所引 Trureturing 的矩阵声明归属相邻题。实施证据的 formalProofForCurrentTarget 为空。Qi 和 Guo 的书面证明是本件的证明归功依据，Lean 部分核对覆盖冻结命题源码。https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0030 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0040 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr0060 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#pr1060 https://pmc.ncbi.nlm.nih.gov/articles/PMC7416756/#br0260 https://github.com/the-omega-institute/trureturing/blob/4e9d72cabef7f13c156d08795a3889fe9439ccd3/D5/S3/Analytic/QiGuoMatrixParameters/Result.lean#L276-L283\n\n实际接收格式以任务指定的 remark3Item2/remark3Item2 请求及同目录回执核对。response.json 为 HTTP 200，after.json 为 submitted 且修订由 1 到 2，disclosure.json 记录 outcome=accepted 和 httpStatus=200。剔除 agentDisclosure 后按键排序并紧凑序列化，重算请求 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2。按同一方式重算响应正文 SHA-256 为 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6。两者均与披露回执相符。当前 evidence.json 沿用该请求的字段、类型、双语纯文本 reading、逐字引文对及 supported 和 matches 枚举。公开 ProblemReviewInput 描述业务正文，披露中间件另行读取随请求提供的 agentDisclosure。六对引文以 UTF-8 原字节核对，审计条目按相同 ID 逐一对应。",
+  "source_digest": "48c73f508fd49e55f801e7d89653ed76210158fd72f47e2beaacff35938c6bce",
+  "target_id": "proposition"
+}
